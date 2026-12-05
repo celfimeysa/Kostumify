@@ -24,7 +24,7 @@ import javafx.scene.input.KeyCode;
 public class Main extends Application{
 
     static Scanner input = new Scanner(System.in);
-    static RentalKostum rental = new RentalKostum("Kostumify");
+    public static RentalKostum rental = new RentalKostum("Kostumify");
     static TransaksiSewa transaksi = new TransaksiSewa();
 
 
@@ -279,10 +279,14 @@ public class Main extends Application{
             daftarKostum.getChildren().add(data);
         }
 
+        Button tombolTambah = new Button("TAMBAH KOSTUM");
         Button tombolKeluar = new Button("KELUAR");
+
+        tombolTambah.setOnAction(e -> bukaFormKostum(primaryStage));
+
         tombolKeluar.setOnAction(e -> primaryStage.close());
 
-        HBox bagianBawah = new HBox(tombolKeluar);
+        HBox bagianBawah = new HBox(10, tombolTambah, tombolKeluar);
         bagianBawah.setAlignment(Pos.CENTER);
         bagianBawah.setPadding(new Insets(20));
 
@@ -733,4 +737,40 @@ public class Main extends Application{
 
         transaksi.prosesSewa(pelanggan, kostum);
 }
+    
+    private void bukaFormKostum(Stage primaryStage) {
+        try {
+            javafx.fxml.FXMLLoader loader =
+                    new javafx.fxml.FXMLLoader(
+                        getClass().getResource("/kostumify/FormKostum.fxml")
+                    );
+
+            javafx.scene.Parent root = loader.load();
+
+            Stage formStage = new Stage();
+            formStage.setTitle("Form Tambah Kostum");
+            formStage.setScene(new Scene(root, 750, 650));
+            formStage.initOwner(primaryStage);
+            formStage.setOnCloseRequest(event -> {
+                System.out.println("Jendela form kostum ditutup.");
+            });
+            formStage.showAndWait();
+            
+            primaryStage.setScene(buatDashboard(primaryStage));
+
+        } catch (java.io.IOException e) {
+            e.printStackTrace();
+
+            javafx.scene.control.Alert alert =
+                    new javafx.scene.control.Alert(
+                        javafx.scene.control.Alert.AlertType.ERROR
+                    );
+
+            alert.setTitle("Kesalahan");
+            alert.setHeaderText("Form gagal dibuka");
+            alert.setContentText(e.getMessage());
+            alert.showAndWait();
+        }
+    }
+    
 }

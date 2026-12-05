@@ -1,0 +1,55 @@
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="kostumify.FormKostumController">
+
+    <content>
+        <VBox spacing="12" alignment="CENTER" maxWidth="650">
+            <padding>
+                <Insets top="25" right="30" bottom="25" left="30"/>
+            </padding>
+
+            <Label text="FORM TAMBAH KOSTUM"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+            <GridPane hgap="12" vgap="12">
+                <Label text="Kode Kostum:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="tfKode" promptText="Contoh: TRD003" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Nama Kostum:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="tfNama" promptText="Nama kostum" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Harga Sewa:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="tfHarga" promptText="Contoh: 75000" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Stok:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="tfStok" promptText="Jumlah stok" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Jenis Kostum:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbJenis" promptText="Pilih jenis kostum" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="Tanggal Masuk:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="dpTanggal" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                <Label text="Deskripsi:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <TextArea fx:id="taDeskripsi" promptText="Deskripsi kostum" prefRowCount="3" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                <CheckBox fx:id="chkTersedia" text="Kostum tersedia" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <HBox spacing="10">
+                <Button text="SIMPAN" onAction="#handleSimpan"/>
+                <Button text="RESET" onAction="#handleReset"/>
+            </HBox>
+
+            <Label fx:id="lblStatus"
+                    text="Status akan muncul di sini"
+                    wrapText="true"
+                    style="-fx-text-fill: blue; -fx-font-weight: bold;"/>
+        </VBox>
+    </content>
+</ScrollPane>
